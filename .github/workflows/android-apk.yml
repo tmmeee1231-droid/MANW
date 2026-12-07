@@ -63,9 +63,9 @@ jobs:
           manifest = 'android/app/src/main/AndroidManifest.xml'
           s = open(manifest).read()
           if '<queries>' not in s:
-              s = s.replace('<application', '<queries><intent><action android:name="android.speech.RecognitionService" /></intent></queries>\\n    <application', 1)
+              s = s.replace('<application', '<queries><intent><action android:name="android.speech.RecognitionService" /></intent></queries>\n    <application', 1)
           if 'android.permission.RECORD_AUDIO' not in s:
-              s = s.replace('<application', '<uses-permission android:name="android.permission.RECORD_AUDIO" />\\n    <application', 1)
+              s = s.replace('<application', '<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application', 1)
           open(manifest,'w').write(s)
           PY
       - name: Build debug APK
