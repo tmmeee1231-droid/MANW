@@ -4,13 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'index.html'
-      - 'manifest.json'
-      - 'capacitor.config.json'
-      - 'package.json'
-      - 'assets/app-icon.jpg.b64'
-      - '.github/workflows/android-apk.yml'
 
 permissions:
   contents: read
@@ -72,7 +65,7 @@ jobs:
           manifest = 'android/app/src/main/AndroidManifest.xml'
           s = open(manifest).read()
           if 'android.permission.RECORD_AUDIO' not in s:
-              s = s.replace('<application', '<uses-permission android:name="android.permission.RECORD_AUDIO" />\\n    <application', 1)
+              s = s.replace('<application', '<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application', 1)
           open(manifest,'w').write(s)
           PY
       - name: Build debug APK
