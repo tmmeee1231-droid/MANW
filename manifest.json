@@ -10,6 +10,16 @@
   "background_color": "#08090c",
   "theme_color": "#09090c",
   "description": "مساعد MANW الذكي بسبع شخصيات مختلفة",
-  "categories": ["productivity", "utilities"],
-  "icons": []
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
