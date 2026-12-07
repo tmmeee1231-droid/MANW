@@ -1,0 +1,9 @@
+{
+  "name": "manw-ahmed-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android wrapper for MANW AI Assistant",
+  "scripts": {
+    "android": "cap sync android"
+  }
+}
