@@ -77,41 +77,45 @@ jobs:
           if not candidates:
               raise SystemExit('MainActivity.java not found')
           p = candidates[0]
-          s = p.read_text()
-          if 'onPermissionRequest' not in s:
-              package = re.search(r'^package [^;]+;', s, re.M)
-              if not package:
-                  raise SystemExit('Could not identify MainActivity package')
-              imports = '''
+          package = re.search(r'^package [^;]+;', p.read_text(), re.M)
+          if not package:
+              raise SystemExit('Could not identify MainActivity package')
+          source = package.group(0) + r"""
           import android.Manifest;
+          import android.content.pm.PackageManager;
+          import android.os.Bundle;
           import android.webkit.PermissionRequest;
-          import android.webkit.WebChromeClient;
           import com.getcapacitor.BridgeActivity;
-          '''
-              body = r'''
+          import com.getcapacitor.BridgeWebChromeClient;
+
           public class MainActivity extends BridgeActivity {
               private PermissionRequest pendingWebPermission;
               private static final int MANW_AUDIO_PERMISSION = 7412;
 
               @Override
-              public void onPermissionRequest(PermissionRequest request) {
-                  runOnUiThread(() -> {
-                      String host = request.getOrigin() == null ? "" : request.getOrigin().getHost();
-                      boolean trusted = "tmmeee1231-droid.github.io".equals(host);
-                      boolean asksForAudio = false;
-                      for (String resource : request.getResources()) {
-                          if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource)) asksForAudio = true;
-                      }
-                      if (!trusted || !asksForAudio) {
-                          request.deny();
-                          return;
-                      }
-                      if (android.os.Build.VERSION.SDK_INT < 23 ||
-                          checkSelfPermission(Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                          request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
-                      } else {
-                          pendingWebPermission = request;
-                          requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MANW_AUDIO_PERMISSION);
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  getBridge().getWebView().setWebChromeClient(new BridgeWebChromeClient(getBridge()) {
+                      @Override
+                      public void onPermissionRequest(PermissionRequest request) {
+                          String host = request.getOrigin() == null ? "" : request.getOrigin().getHost();
+                          boolean trusted = "tmmeee1231-droid.github.io".equals(host);
+                          boolean asksForAudio = false;
+                          for (String resource : request.getResources()) {
+                              if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource)) asksForAudio = true;
+                          }
+                          if (!trusted || !asksForAudio) {
+                              super.onPermissionRequest(request);
+                              return;
+                          }
+                          runOnUiThread(() -> {
+                              if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                                  request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                              } else {
+                                  pendingWebPermission = request;
+                                  requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MANW_AUDIO_PERMISSION);
+                              }
+                          });
                       }
                   });
               }
@@ -122,7 +126,7 @@ jobs:
                   if (requestCode == MANW_AUDIO_PERMISSION && pendingWebPermission != null) {
                       PermissionRequest request = pendingWebPermission;
                       pendingWebPermission = null;
-                      if (grantResults.length > 0 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                      if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                           request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
                       } else {
                           request.deny();
@@ -130,9 +134,8 @@ jobs:
                   }
               }
           }
-          '''
-              s = package.group(0) + imports + body
-              p.write_text(s)
+          """
+          p.write_text(source)
           PY
       - name: Build debug APK
         run: |
