@@ -1,0 +1,12 @@
+{
+  "name": "VANTA AI | MANW",
+  "short_name": "VANTA AI",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08090c",
+  "theme_color": "#09090c",
+  "description": "مساعدتك الذكية من MANW",
+  "icons": []
+}
