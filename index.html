@@ -138,4 +138,4 @@ window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();def
 window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;showInstallButton();if(installButton)installButton.textContent="تم التثبيت ✓"});
 if(installButton){showInstallButton();installButton.onclick=async()=>{if(isInstalledApp())return;if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice?.outcome==="accepted")installButton.textContent="جاري التثبيت...";else showInstallButton()}else{alert("لتثبيت MANW على أندرويد:\\n1) افتح الرابط في Google Chrome.\\n2) اضغط قائمة ⋮ أعلى المتصفح.\\n3) اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.\\n4) وافق على التثبيت، وسيظهر MANW كتطبيق مستقل.")}}}
 updateCharacter();load();if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script></body></html>
+</script><script src="./diagnostics.js?v=1"></script></body></html>
