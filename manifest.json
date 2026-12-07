@@ -1,12 +1,15 @@
 {
-  "name": "VANTA AI | MANW",
-  "short_name": "VANTA AI",
+  "name": "𝓜𝓐𝓝𝓦🦅𝓐𝓗𝓜𝓔𝓓",
+  "short_name": "MANW 🦅",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#08090c",
   "theme_color": "#09090c",
-  "description": "مساعدتك الذكية من MANW",
+  "description": "مساعد MANW الذكي بسبع شخصيات مختلفة",
+  "categories": ["productivity", "utilities"],
   "icons": []
 }
