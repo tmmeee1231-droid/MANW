@@ -20,6 +20,39 @@ main{flex:1;display:flex;flex-direction:column;padding:20px 0 12px}.welcome{marg
 .voice-live{color:#ff4053!important;background:#32121a!important;border-radius:10px!important;box-shadow:0 0 14px #ff263b44}.voice-live::before{content:"● ";animation:voicePulse 1s infinite}@keyframes voicePulse{50%{opacity:.25}}@media(min-width:700px){.app{padding:0 24px}.msg{max-width:75%}}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% -20%,#35101955,transparent 55%)}
 .field input[type=range],.field input[type=checkbox]{accent-color:var(--red)}
+
+/* MANW HACKER THEME */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#030405;--panel:rgba(5,8,9,.94);--panel2:#090d0e;--red:#ff172d;--red2:#8f0017;--muted:#8a9a9a;--line:#4b1019;--white:#f3f5f5}
+html,body{background:#020303!important;color:#f5f5f5;font-family:'Cairo','Share Tech Mono',monospace!important}
+body{background-image:radial-gradient(ellipse at 50% 5%,rgba(125,0,20,.26),transparent 48%),repeating-linear-gradient(0deg,rgba(255,0,25,.025) 0,rgba(255,0,25,.025) 1px,transparent 1px,transparent 4px),linear-gradient(120deg,#020303,#08090a 48%,#030303)!important;background-attachment:fixed!important}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.23;background:repeating-linear-gradient(90deg,transparent 0 28px,rgba(255,0,25,.13) 29px,transparent 30px 58px),repeating-linear-gradient(0deg,transparent 0 90px,rgba(255,0,25,.08) 91px,transparent 92px 180px);mask-image:linear-gradient(to bottom,black,transparent 92%)}
+body:after{content:"";position:fixed;left:0;right:0;top:-30%;height:35%;z-index:0;pointer-events:none;background:linear-gradient(transparent,rgba(255,0,25,.055),transparent);animation:manwScan 9s linear infinite}
+@keyframes manwScan{to{transform:translateY(390vh)}}
+.app{position:relative;z-index:1}
+header{background:rgba(2,3,4,.94)!important;border-bottom:1px solid #a20c20!important;box-shadow:0 5px 25px #ff001b1a}
+.logo{border-radius:4px!important;border:1px solid var(--red)!important;box-shadow:0 0 18px #ff001b66,inset 0 0 14px #ff001b22!important}
+.brand strong,.welcome h1,.who{font-family:'Orbitron','Cairo',monospace!important;text-shadow:0 0 12px #ff102b66}
+.brand strong{color:#ff263b;letter-spacing:3px}
+.brand small{font-family:'Share Tech Mono',monospace!important;color:#a7b0b0!important}
+.welcome{position:relative}
+.orb{border-radius:5px!important;background:linear-gradient(145deg,#180006,#050708)!important;border:1px solid #ff1734!important;box-shadow:0 0 35px #ff001b44,inset 0 0 24px #ff001b22!important}
+.chip,.iconbtn,.secondary{border-radius:4px!important;background:#070a0b!important;border-color:#5b111c!important}
+.msg{border-radius:4px!important;position:relative;box-shadow:0 0 18px #ff001b12}
+.user{background:linear-gradient(110deg,rgba(35,0,8,.94),rgba(8,8,9,.96))!important;border:1px solid #ff1734!important;border-right:3px solid #ff1734!important;box-shadow:0 0 16px #ff001b22!important}
+.assistant{background:linear-gradient(110deg,rgba(4,8,8,.97),rgba(12,5,8,.97))!important;border:1px solid #9d1829!important;border-right:3px solid #ff1734!important;box-shadow:0 0 20px #ff001b1c,inset 0 0 18px #ff001b09!important}
+.who{color:#ff354d!important;letter-spacing:1.5px}
+.msg,.msg *{font-family:'Cairo','Share Tech Mono',monospace}
+.speak-msg{border-radius:3px!important;background:#160308!important;border-color:#a9142a!important;color:#ff5b70!important}
+.composer .composebox{border-radius:4px!important;border:1px solid #b3122a!important;background:rgba(3,6,7,.97)!important;box-shadow:0 0 22px #ff001b24,inset 0 0 20px #ff001b0a!important}
+textarea{font-family:'Cairo','Share Tech Mono',monospace!important}
+.send,.primary{border-radius:3px!important;background:linear-gradient(135deg,#ff1734,#9e0019)!important;box-shadow:0 0 18px #ff001b55!important;text-transform:uppercase}
+button{transition:box-shadow .2s,border-color .2s,transform .2s}
+button:hover{box-shadow:0 0 14px #ff173455}
+.characterbar select,.field input{border-radius:4px!important;border-color:#681323!important;background:#050708!important}
+.modal{border-radius:5px!important;border:1px solid #e01835!important;background:rgba(4,7,8,.98)!important;box-shadow:0 0 35px #ff001b33}
+.hint{font-family:'Share Tech Mono','Cairo',monospace!important;letter-spacing:.5px}
+
 </style>
 </head>
 <body><div class="app">
