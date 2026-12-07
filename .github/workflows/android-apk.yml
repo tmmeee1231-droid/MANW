@@ -68,6 +68,72 @@ jobs:
               s = s.replace('<application', '<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application', 1)
           open(manifest,'w').write(s)
           PY
+      - name: Enable microphone access in Android WebView
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          candidates = list(Path('android/app/src/main/java').rglob('MainActivity.java'))
+          if not candidates:
+              raise SystemExit('MainActivity.java not found')
+          p = candidates[0]
+          s = p.read_text()
+          if 'onPermissionRequest' not in s:
+              package = re.search(r'^package [^;]+;', s, re.M)
+              if not package:
+                  raise SystemExit('Could not identify MainActivity package')
+              imports = '''
+          import android.Manifest;
+          import android.webkit.PermissionRequest;
+          import android.webkit.WebChromeClient;
+          import com.getcapacitor.BridgeActivity;
+          '''
+              body = r'''
+          public class MainActivity extends BridgeActivity {
+              private PermissionRequest pendingWebPermission;
+              private static final int MANW_AUDIO_PERMISSION = 7412;
+
+              @Override
+              public void onPermissionRequest(PermissionRequest request) {
+                  runOnUiThread(() -> {
+                      String host = request.getOrigin() == null ? "" : request.getOrigin().getHost();
+                      boolean trusted = "tmmeee1231-droid.github.io".equals(host);
+                      boolean asksForAudio = false;
+                      for (String resource : request.getResources()) {
+                          if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource)) asksForAudio = true;
+                      }
+                      if (!trusted || !asksForAudio) {
+                          request.deny();
+                          return;
+                      }
+                      if (android.os.Build.VERSION.SDK_INT < 23 ||
+                          checkSelfPermission(Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                          request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                      } else {
+                          pendingWebPermission = request;
+                          requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MANW_AUDIO_PERMISSION);
+                      }
+                  });
+              }
+
+              @Override
+              public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+                  super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+                  if (requestCode == MANW_AUDIO_PERMISSION && pendingWebPermission != null) {
+                      PermissionRequest request = pendingWebPermission;
+                      pendingWebPermission = null;
+                      if (grantResults.length > 0 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                          request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                      } else {
+                          request.deny();
+                      }
+                  }
+              }
+          }
+          '''
+              s = package.group(0) + imports + body
+              p.write_text(s)
+          PY
       - name: Build debug APK
         run: |
           cd android
