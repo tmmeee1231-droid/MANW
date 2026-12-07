@@ -18,7 +18,9 @@ main{flex:1;display:flex;flex-direction:column;padding:20px 0 12px}.welcome{marg
 #preview{display:none;padding:6px 10px;color:#ff8792;font-size:12px}#preview button{background:none;border:0;color:white}
 .overlay{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.overlay.show{display:flex}.modal{width:min(100%,480px);background:#11131a;border:1px solid #414451;border-radius:20px;padding:20px;max-height:90dvh;overflow:auto}.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px;line-height:1.7}.field{display:block;margin:15px 0}.field span{display:block;font-size:12px;color:#c2c3cc;margin-bottom:7px}.field input{width:100%;background:#090a0f;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;direction:ltr;text-align:left}.modalfoot{display:flex;gap:8px;justify-content:flex-start;margin-top:18px}.primary{background:var(--red);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:700}.danger{color:#ff7180}
 @media(min-width:700px){.app{padding:0 24px}.msg{max-width:75%}}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% -20%,#35101955,transparent 55%)}\n.field input[type=range],.field input[type=checkbox]{accent-color:var(--red)}\n</style>
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% -20%,#35101955,transparent 55%)}
+.field input[type=range],.field input[type=checkbox]{accent-color:var(--red)}
+</style>
 </head>
 <body><div class="app">
 <header><div class="brand"><div class="logo">🦅</div><div><strong>𝓜𝓐𝓝𝓦🦅</strong><small>𝓐𝓗𝓜𝓔𝓓 · AI ASSISTANT</small></div></div><div class="actions"><button class="iconbtn" id="newChat" title="محادثة جديدة">＋</button><button class="iconbtn" id="settings" title="الإعدادات">⚙</button></div></header>
