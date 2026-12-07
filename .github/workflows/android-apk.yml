@@ -33,6 +33,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html manifest.json icon.svg www/
+          if [ -d assets ]; then cp -R assets www/assets; fi
           npx esbuild tts-bridge.js --bundle --platform=browser --format=iife --outfile=www/tts-bridge.bundle.js
           npx esbuild speech-bridge.js --bundle --platform=browser --format=iife --outfile=www/speech-bridge.bundle.js
           npx cap add android
