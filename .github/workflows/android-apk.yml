@@ -35,37 +35,34 @@ jobs:
           npx cap sync android
       - name: Apply app name, icon and microphone permission
         run: |
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet pillow cairosvg
           python3 - <<'PY'
-          import base64, os
+          import os, re, cairosvg
           from PIL import Image
-          raw = base64.b64decode(open('assets/app-icon.jpg.b64').read())
-          icon = Image.open(__import__('io').BytesIO(raw)).convert('RGBA')
+          cairosvg.svg2png(url='icon.svg', write_to='/tmp/manw-icon.png', output_width=512, output_height=512)
+          icon = Image.open('/tmp/manw-icon.png').convert('RGBA')
           res = 'android/app/src/main/res'
           os.makedirs(res + '/drawable', exist_ok=True)
-          # Adaptive icon foreground with safe inset.
           fg = Image.new('RGBA', (432, 432), (0,0,0,0))
-          mark = icon.resize((360,360), Image.Resampling.LANCZOS)
-          fg.alpha_composite(mark, (36,36))
+          fg.alpha_composite(icon.resize((360,360), Image.Resampling.LANCZOS), (36,36))
           fg.save(res + '/drawable/ic_launcher_foreground.png')
           for folder, size in [('mipmap-mdpi',48),('mipmap-hdpi',72),('mipmap-xhdpi',96),('mipmap-xxhdpi',144),('mipmap-xxxhdpi',192)]:
               os.makedirs(res + '/' + folder, exist_ok=True)
               icon.resize((size,size), Image.Resampling.LANCZOS).save(res + '/' + folder + '/ic_launcher.png')
               icon.resize((size,size), Image.Resampling.LANCZOS).save(res + '/' + folder + '/ic_launcher_round.png')
           os.makedirs(res + '/mipmap-anydpi-v26', exist_ok=True)
-          xml = '''<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@android:color/black"/><foreground android:drawable="@drawable/ic_launcher_foreground"/></adaptive-icon>'''
+          xml = '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@android:color/black"/><foreground android:drawable="@drawable/ic_launcher_foreground"/></adaptive-icon>'
           open(res + '/mipmap-anydpi-v26/ic_launcher.xml','w').write(xml)
           open(res + '/mipmap-anydpi-v26/ic_launcher_round.xml','w').write(xml)
           strings = 'android/app/src/main/res/values/strings.xml'
           if os.path.exists(strings):
               s = open(strings).read()
-              import re
               s = re.sub(r'<string name="app_name">.*?</string>', '<string name="app_name">𝓜𝓐𝓝𝓦🦅𝓐𝓗𝓜𝓔𝓓</string>', s)
               open(strings,'w').write(s)
           manifest = 'android/app/src/main/AndroidManifest.xml'
           s = open(manifest).read()
           if 'android.permission.RECORD_AUDIO' not in s:
-              s = s.replace('<application', '<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application', 1)
+              s = s.replace('<application', '<uses-permission android:name="android.permission.RECORD_AUDIO" />\\n    <application', 1)
           open(manifest,'w').write(s)
           PY
       - name: Build debug APK
