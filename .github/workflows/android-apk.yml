@@ -28,10 +28,12 @@ jobs:
           npm install
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npm install @capacitor-community/speech-recognition
+          npm install @capacitor-community/text-to-speech@^8.0.2 esbuild
       - name: Generate Android project
         run: |
           mkdir -p www
           cp index.html manifest.json icon.svg www/
+          npx esbuild tts-bridge.js --bundle --platform=browser --format=iife --outfile=www/tts-bridge.bundle.js
           npx cap add android
           npx cap sync android
       - name: Apply app name, icon and microphone permission
