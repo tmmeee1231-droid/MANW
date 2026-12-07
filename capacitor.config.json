@@ -2,11 +2,6 @@
   "appId": "com.manw.ahmed",
   "appName": "𝓜𝓐𝓝𝓦🦅𝓐𝓗𝓜𝓔𝓓",
   "webDir": "www",
-  "server": {
-    "url": "https://tmmeee1231-droid.github.io/MANW/",
-    "cleartext": false,
-    "androidScheme": "https"
-  },
   "android": {
     "allowMixedContent": false
   }
